@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INUNDAALERTA — Prevención y Orientación ante Inundaciones</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Barra de estado móvil -->
+    <header class="status-bar">
+      <span class="status-time">9:30</span>
+      <svg width="54" height="10" viewBox="0 0 54 10" fill="none" aria-hidden="true">
+        <rect width="12" height="10" rx="2" fill="currentColor" />
+        <rect x="16" width="14" height="10" rx="2" fill="currentColor" />
+        <rect x="34" width="20" height="10" rx="2" fill="currentColor" />
+      </svg>
+    </header>
+
+    <!-- Barra superior dinámica -->
+    <div class="top-bar" id="topBar">
+      <button type="button" class="btn-back hidden" id="btnBack" aria-label="Volver">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M20 11H7.83L13.42 5.41L12 4L4 12L12 20L13.41 18.59L7.83 13H20V11Z" fill="currentColor" />
+        </svg>
+      </button>
+      <h1 class="top-title" id="topTitle">INUNDAALERTA · Perú</h1>
+    </div>
+
+    <!-- Contenedor principal de vistas -->
+    <main class="content">
+      <!-- PANTALLA 1: INICIO -->
+      <section class="view active" id="view-inicio">
+        <div class="hero-header">
+          <h2>Sistema de alerta temprana ante lluvias y desbordes</h2>
+          <p>Consulta zonas en riesgo en tiempo real, vías bloqueadas y puntos de refugio habilitados cerca de tu ubicación.</p>
+        </div>
+
+        <button type="button" class="btn-primary" data-goto="rutas">
+          Consultar ruta segura
+        </button>
+
+        <div class="card-list">
+          <article class="info-card clickable" data-goto="rutas">
+            <div class="card-text">
+              <span class="badge badge-danger">Alerta Roja · Crítico</span>
+              <h3>Zonas de Riesgo y Desbordes</h3>
+              <p>Río Rímac y quebradas activas con restricción vehicular.</p>
+            </div>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M10 6L8.59 7.41L13.17 12L8.59 16.59L10 18L16 12L10 6Z" fill="#475569" />
+            </svg>
+          </article>
+
+          <article class="info-card">
+            <div class="card-text">
+              <span class="badge badge-warning">Precaución</span>
+              <h3>Vías con Acumulación de Agua</h3>
+              <p>Av. Grau, Vía Evitamiento y pasos a desnivel con tránsito lento.</p>
+            </div>
+          </article>
+
+          <article class="info-card clickable" data-goto="refugios">
+            <div class="card-text">
+              <span class="badge badge-safe">Habilitado</span>
+              <h3>Puntos de Refugio Temporal</h3>
+              <p>4 albergues municipales activos con capacidad disponible.</p>
+            </div>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M10 6L8.59 7.41L13.17 12L8.59 16.59L10 18L16 12L10 6Z" fill="#475569" />
+            </svg>
+          </article>
+
+          <article class="info-card">
+            <div class="card-text">
+              <h3>Último Reporte Oficial (COEN)</h3>
+              <p>Actualizado hace 5 min. Se pronostican lluvias moderadas a fuertes durante las próximas 3 horas.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- PANTALLA 2: RUTAS Y ZONAS (Con chips seleccionables tipo píldora) -->
+      <section class="view" id="view-rutas">
+        <div class="section-header">
+          <h2>Planificar ruta alternativa</h2>
+          <p>Selecciona tu distrito y el tramo disponible para validar seguridad vial.</p>
+        </div>
+
+        <div class="chip-group" id="distritoChips">
+          <button type="button" class="chip">Rímac</button>
+          <button type="button" class="chip active">Chosica</button>
+          <button type="button" class="chip">S.J.L.</button>
+          <button type="button" class="chip">Cercado</button>
+        </div>
+
+        <div class="chip-group" id="rutaChips">
+          <button type="button" class="chip">08:00</button>
+          <button type="button" class="chip">09:30</button>
+          <button type="button" class="chip active">Ahora</button>
+          <button type="button" class="chip">12:00</button>
+          <button type="button" class="chip">15:00</button>
+        </div>
+
+        <div class="form-field">
+          <label for="puntoDestino">Punto de destino o referencia</label>
+          <input type="text" id="puntoDestino" value="Estadio Municipal - Zona Alta" />
+        </div>
+
+        <button type="button" class="btn-primary" id="btnConfirmarRuta">
+          Confirmar ruta segura · Chosica
+        </button>
+      </section>
+
+      <!-- PANTALLA 3: REFUGIOS (Con barra de capacidad y filas seleccionables) -->
+      <section class="view" id="view-refugios">
+        <div class="section-header">
+          <h2>Refugios temporales · Hoy</h2>
+          <p>Espacios seguros verificados por defensa civil y autoridades locales.</p>
+        </div>
+
+        <div class="progress-block">
+          <div class="progress-label">
+            <span>Capacidad regional disponible</span>
+            <strong>82%</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: 82%"></div>
+          </div>
+        </div>
+
+        <div class="select-list" id="refugioList">
+          <div class="select-row" data-refugio="Colegio Nacional N° 1045">
+            <div class="row-info">
+              <h4>Colegio Nacional N° 1045</h4>
+              <p>Av. Los Próceres 450 · A 600 m</p>
+            </div>
+            <span class="status-pill">Abierto</span>
+          </div>
+
+          <div class="select-row" data-refugio="Polideportivo Municipal">
+            <div class="row-info">
+              <h4>Polideportivo Municipal</h4>
+              <p>Jr. Las Begonias 120 · A 1.1 km</p>
+            </div>
+            <span class="status-pill">Abierto</span>
+          </div>
+
+          <div class="select-row selected" data-refugio="Estadio Municipal Zona Alta">
+            <div class="row-info">
+              <h4>Estadio Municipal Zona Alta</h4>
+              <p>Calle Mirador s/n · Ruta despejada</p>
+            </div>
+            <span class="status-selected">Seleccionado</span>
+          </div>
+        </div>
+
+        <p class="helper-note">Todos los refugios cuentan con agua potable, atención primaria y acceso para adultos mayores.</p>
+      </section>
+
+      <!-- PANTALLA 4: AYUDA Y RECOMENDACIONES -->
+      <section class="view" id="view-ayuda">
+        <div class="faq-item">
+          <h3>¿Qué hacer antes de una inundación?</h3>
+          <p>Desconecta artefactos eléctricos, prepara tu mochila de emergencia y ubica las rutas altas de evacuación.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>¿Cómo desplazarse de forma segura?</h3>
+          <p>Evita cruzar calles con corriente de agua o zonas sin visibilidad de alcantarillas abiertas.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Registro de incidencias (Autoridades y Vecinos)</h3>
+          <p>Reporta aniegos o vías obstruidas para actualizar el mapa comunitario en tiempo real.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Líneas gratuitas de emergencia</h3>
+          <p>Policía Nacional: 105 · Bomberos: 116 · Defensa Civil INDECI: 115.</p>
+        </div>
+
+        <button type="button" class="btn-primary" id="btnReportar">
+          Reportar incidencia en mi zona
+        </button>
+      </section>
+
+      <!-- PANTALLA 5: CONFIRMACIÓN -->
+      <section class="view view-confirm" id="view-confirmacion">
+        <div class="confirm-circle">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <path d="M18 32.34L9.66 24L6.82 26.82L18 38L42 14L39.18 11.18L18 32.34Z" fill="white" />
+          </svg>
+        </div>
+        <h2 id="confirmTitle">Ruta segura confirmada</h2>
+        <p id="confirmDesc">Tu recorrido hacia Estadio Municipal Zona Alta está libre de desbordes reportados. Mantente atento a las alertas.</p>
+        <button type="button" class="btn-primary" data-goto="inicio">
+          Volver al inicio
+        </button>
+      </section>
+    </main>
+
+    <!-- Navegación inferior de 4 pestañas -->
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button type="button" class="nav-tab active" data-tab="inicio">
+        <span class="nav-pill">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M10 20V14H14V20H19V12H22L12 3L2 12H5V20H10Z" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="nav-label">Inicio</span>
+      </button>
+
+      <button type="button" class="nav-tab" data-tab="rutas">
+        <span class="nav-pill">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M19 4H18V2H16V4H8V2H6V4H5C3.89 4 3 4.9 3 6V20C3 20.5304 3.21071 21.0391 3.58579 21.4142C3.96086 21.7893 4.46957 22 5 22H19C20.1 22 21 21.1 21 20V6C21 4.9 20.1 4 19 4ZM19 20H5V9H19V20Z" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="nav-label">Rutas</span>
+      </button>
+
+      <button type="button" class="nav-tab" data-tab="refugios">
+        <span class="nav-pill">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 17.27L18.18 21L16.54 13.97L22 9.24L14.81 8.63L12 2L9.19 8.63L2 9.24L7.46 13.97L5.82 21L12 17.27Z" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="nav-label">Refugios</span>
+      </button>
+
+      <button type="button" class="nav-tab" data-tab="ayuda">
+        <span class="nav-pill">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M11 18H13V16H11V18ZM12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20ZM12 6C9.79 6 8 7.79 8 10H10C10 8.9 10.9 8 12 8C13.1 8 14 8.9 14 10C14 12 11 11.75 11 15H13C13 12.75 16 12.5 16 10C16 7.79 14.21 6 12 6Z" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="nav-label">Ayuda</span>
+      </button>
+    </nav>
+
+    <!-- Barra de gestos inferior -->
+    <div class="gesture-bar">
+      <span></span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
